@@ -570,6 +570,17 @@
       *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
     }
 
+
+
+    .skip-link {
+      position: absolute; left: 12px; top: -60px; z-index: 100;
+      padding: 10px 14px; border-radius: 7px; background: #fff; color: #111;
+      font-weight: 800; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-KS7WJNEC0W"></script>
@@ -581,6 +592,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
   <header class="topbar">
     <a class="brand" href="#" aria-label="REDARMY, inicio">REDARMY</a>
     <nav class="tab-nav" aria-label="Secciones principales" role="tablist">
@@ -592,7 +604,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenido-principal">
     <section class="tab-panel active" id="tab-inicio" role="tabpanel" data-panel="inicio">
     <section class="hero">
       <div class="eyebrow">PÁGINA OFICIAL</div>
@@ -825,9 +837,29 @@
         if (updateHash) history.replaceState(null, '', '#' + name);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-      buttons.forEach(button => button.addEventListener('click', () => activateTab(button.dataset.tab)));
+      const buttonList = [...buttons];
+      buttons.forEach(button => {
+        button.addEventListener('click', () => activateTab(button.dataset.tab));
+        button.addEventListener('keydown', event => {
+          const current = buttonList.indexOf(button);
+          let next = current;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % buttonList.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + buttonList.length) % buttonList.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = buttonList.length - 1;
+          else return;
+          event.preventDefault();
+          activateTab(buttonList[next].dataset.tab);
+          buttonList[next].focus();
+        });
+      });
+      const validTab = name => buttonList.some(button => button.dataset.tab === name);
       const initial = location.hash.replace('#', '');
-      activateTab([...buttons].some(button => button.dataset.tab === initial) ? initial : 'inicio', false);
+      activateTab(validTab(initial) ? initial : 'inicio', false);
+      window.addEventListener('hashchange', () => {
+        const requested = location.hash.replace('#', '');
+        if (validTab(requested)) activateTab(requested, false);
+      });
     })();
   </script>
 
