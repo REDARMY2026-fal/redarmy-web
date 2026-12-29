@@ -596,16 +596,16 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="REDARMY, inicio">REDARMY</a>
     <nav class="tab-nav" aria-label="Secciones principales" role="tablist">
-      <button class="tab-button active" type="button" role="tab" aria-selected="true" data-tab="inicio">Inicio</button>
-      <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="contenido">Contenido</button>
-      <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="directos">Directos</button>
-      <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="redes">Redes y perfiles</button>
-      <button class="tab-button" type="button" role="tab" aria-selected="false" data-tab="videos">Videos</button>
+      <button id="tab-button-inicio" class="tab-button active" type="button" role="tab" aria-controls="tab-inicio" aria-selected="true" data-tab="inicio">Inicio</button>
+      <button id="tab-button-contenido" class="tab-button" type="button" role="tab" aria-controls="tab-contenido" aria-selected="false" data-tab="contenido">Contenido</button>
+      <button id="tab-button-directos" class="tab-button" type="button" role="tab" aria-controls="tab-directos" aria-selected="false" data-tab="directos">Directos</button>
+      <button id="tab-button-redes" class="tab-button" type="button" role="tab" aria-controls="tab-redes" aria-selected="false" data-tab="redes">Redes y perfiles</button>
+      <button id="tab-button-videos" class="tab-button" type="button" role="tab" aria-controls="tab-videos" aria-selected="false" data-tab="videos">Videos</button>
     </nav>
   </header>
 
   <main id="contenido-principal">
-    <section class="tab-panel active" id="tab-inicio" role="tabpanel" data-panel="inicio">
+    <section class="tab-panel active" id="tab-inicio" role="tabpanel" aria-labelledby="tab-button-inicio" data-panel="inicio">
     <section class="hero">
       <div class="eyebrow">PÁGINA OFICIAL</div>
       <h1>RED<span>ARMY</span></h1>
@@ -615,7 +615,7 @@
         <a class="hero-action primary" href="https://www.youtube.com/@REDARMYGAMER2027" target="_blank" rel="noopener noreferrer">VER EN YOUTUBE ↗</a>
         <a class="hero-action secondary" href="https://discord.gg/QducSKxag" target="_blank" rel="noopener noreferrer">UNIRME A DISCORD ↗</a>
       </div>
-      <div class="hero-update">ESTA WEB VA A ESTAR EN ACTUALIZACIONES CADA 2 DÍAS (APROXIMADAMENTE)</div>
+      <div class="hero-update">WEB EN ACTUALIZACIÓN CONTINUA · NUEVAS MEJORAS EN CAMINO</div>
     </section>
 
     <section class="section" aria-labelledby="novedades-title">
@@ -694,7 +694,7 @@
 
     </section>
 
-    <section class="tab-panel" id="tab-contenido" role="tabpanel" data-panel="contenido" hidden>
+    <section class="tab-panel" id="tab-contenido" role="tabpanel" aria-labelledby="tab-button-contenido" data-panel="contenido" hidden>
     <section class="section" id="universo">
       <div class="section-heading">
         <div class="eyebrow">LO QUE ENCONTRÁS ACÁ</div>
@@ -732,7 +732,7 @@
 
     </section>
 
-    <section class="tab-panel" id="tab-directos" role="tabpanel" data-panel="directos" hidden>
+    <section class="tab-panel" id="tab-directos" role="tabpanel" aria-labelledby="tab-button-directos" data-panel="directos" hidden>
     <section class="section" id="directos">
       <div class="section-heading">
         <div class="eyebrow">EN VIVO · YOUTUBE</div>
@@ -752,7 +752,7 @@
 
     </section>
 
-    <section class="tab-panel" id="tab-redes" role="tabpanel" data-panel="redes" hidden>
+    <section class="tab-panel" id="tab-redes" role="tabpanel" aria-labelledby="tab-button-redes" data-panel="redes" hidden>
     <section class="section" id="redes">
       <div class="section-heading">
         <div class="eyebrow">SEGUÍ EL PROYECTO</div>
@@ -788,7 +788,7 @@
 
     </section>
 
-    <section class="tab-panel" id="tab-videos" role="tabpanel" data-panel="videos" hidden>
+    <section class="tab-panel" id="tab-videos" role="tabpanel" aria-labelledby="tab-button-videos" data-panel="videos" hidden>
     <section class="section" id="videos">
       <div class="section-heading">
         <div class="eyebrow">NOVEDADES</div>
